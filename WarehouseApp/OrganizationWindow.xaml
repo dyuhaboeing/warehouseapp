@@ -1,0 +1,47 @@
+<Window x:Class="WarehouseApp.OrganizationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление складами - Организации" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBackground}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Организации" 
+                   Style="{StaticResource HeaderTextStyle}" 
+                   Margin="0,0,0,10"/>
+
+        <ListBox Grid.Row="1" x:Name="OrgListBox" DisplayMemberPath="Name" Margin="0,0,0,10">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Новая организация" Click="AddButton_Click"/>
+                    <MenuItem Header="Изменить организацию" Click="EditButton_Click"/>
+                    <MenuItem Header="Удалить организацию" Click="DeleteButton_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+
+        <Border Grid.Row="2" Background="{StaticResource HoverColor}" 
+                BorderBrush="{StaticResource BorderColor}" 
+                BorderThickness="1" 
+                CornerRadius="4" 
+                Padding="10" 
+                Margin="0,0,0,10">
+            <TextBlock>
+                <Run Text="Выбрано: " Foreground="{StaticResource SecondaryText}"/>
+                <Run x:Name="SelectedOrgText" Text="Не выбрано" FontWeight="Bold" 
+                     Foreground="{StaticResource AccentColor}"/>
+            </TextBlock>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="100" Margin="0,0,10,0" Click="OpenButton_Click"/>
+            <Button Content="Закрыть" Width="100" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

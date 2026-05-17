@@ -1,0 +1,58 @@
+<Window x:Class="WarehouseApp.WarehouseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление складами - Склады" Height="450" Width="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBackground}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Склады" 
+                   Style="{StaticResource HeaderTextStyle}" 
+                   Margin="0,0,0,5"/>
+        
+        <Border Grid.Row="1" Background="{StaticResource HoverColor}" 
+                BorderBrush="{StaticResource BorderColor}" 
+                BorderThickness="1" 
+                CornerRadius="4" 
+                Padding="10" 
+                Margin="0,0,0,10">
+            <TextBlock x:Name="OrgNameText" 
+                       Style="{StaticResource ContextTextStyle}"/>
+        </Border>
+
+        <ListBox Grid.Row="2" x:Name="WarehouseListBox" DisplayMemberPath="Name" Margin="0,0,0,10">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Новый склад" Click="AddButton_Click"/>
+                    <MenuItem Header="Изменить склад" Click="EditButton_Click"/>
+                    <MenuItem Header="Удалить склад" Click="DeleteButton_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+
+        <Border Grid.Row="3" Background="{StaticResource HoverColor}" 
+                BorderBrush="{StaticResource BorderColor}" 
+                BorderThickness="1" 
+                CornerRadius="4" 
+                Padding="10" 
+                Margin="0,0,0,10">
+            <TextBlock>
+                <Run Text="Выбрано: " Foreground="{StaticResource SecondaryText}"/>
+                <Run x:Name="SelectedWarehouseText" Text="Не выбрано" FontWeight="Bold" 
+                     Foreground="{StaticResource AccentColor}"/>
+            </TextBlock>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="100" Margin="0,0,10,0" Click="OpenButton_Click"/>
+            <Button Content="Закрыть" Width="100" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
